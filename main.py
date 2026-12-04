@@ -23,14 +23,14 @@ STORIES = (
      ("UN chief calls for aid access", "as storms destroy shelters."), "tent", "d6e5dd"),
     ("KOREA / DIPLOMACY", ("Kim returns", "from China"),
      ("North Korea's leader met Xi", "on his first state visit to China."), "train", "e9dfc2"),
-    ("ETHIOPIA / POLITICS", ("Ethiopia clears", "path to presidency"),
-     ("Lawmakers set the start date", "for reforms that elevate Abiy."), "parliament", "e9dfc2"),
+    ("ETHIOPIA / POLITICS", ("Abiy set to become", "Ethiopia's president"),
+     ("Parliament sets Dec. 8 for", "the constitutional overhaul."), "parliament", "e9dfc2"),
     ("UNITED STATES / ECONOMY", ("U.S. sheds", "6,000 jobs"),
      ("November payrolls fell as", "unemployment dipped to 4.0%."), "jobs", "ecd8ca"),
-    ("RUSSIA / G20", ("Trump expects", "Putin to skip G20"),
-     ("He says a senior Russian", "official will go to Florida."), "summit", "e1dfd2"),
-    ("EL SALVADOR / ECONOMY", ("Growth follows", "gang crackdown"),
-     ("AP reports gains for builders", "but many workers miss out."), "city", "d6e5dd"),
+    ("RUSSIA / UKRAINE WAR", ("Russia summons", "UK, French envoys"),
+     ("Both countries reject an alleged", "transcript about the war as fake."), "document", "e1dfd2"),
+    ("URUGUAY / TRADE", ("Mercosur meets", "amid trade rift"),
+     ("Lula and Milei differ on letting", "members strike their own deals."), "summit", "d6e5dd"),
 )
 
 
@@ -48,7 +48,7 @@ def render():
     c.rect(34, 27, 956, 5, INK)
     text(bold, "WORLD NEWS", 37, 61, 21, VERMILION, 2.3)
     edition = "FRIDAY  /  4 DECEMBER 2026"
-    text(bold, edition, 990 - bold.width(edition, 22, 1.3), 61, 22, INK, 1.3)
+    text(bold, edition, 990 - bold.width(edition, 27, 1.3), 63, 27, INK, 1.3)
     text(serif, "The World Brief", 33, 149, 92, INK, -2.3, 956)
     c.rect(34, 168, 956, 2, INK)
 
@@ -58,8 +58,8 @@ def render():
     text(bold, "STRAIT OF HORMUZ / SHIPPING", 59, 223, 19, FOAM, 1.2)
     text(serif, "Iran says 3 tankers", 55, 283, 49, CREAM, -.65, 610)
     text(serif, "hit mines in Hormuz", 55, 338, 49, CREAM, -.65, 607)
-    text(sans, "The claim comes as Tehran hosts a regional", 60, 386, 24, CREAM, limit=600)
-    text(sans, "summit under U.S. sanctions and blockade.", 60, 415, 24, CREAM, limit=600)
+    text(sans, "The claim remains unverified. Tehran also", 60, 386, 24, CREAM, limit=600)
+    text(sans, "hosts trade talks under a U.S. naval blockade.", 60, 415, 24, CREAM, limit=600)
 
     for index, (label, headline, copy, icon, tint) in enumerate(STORIES):
         x = 36 + (index % 2) * 488
