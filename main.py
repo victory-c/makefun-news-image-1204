@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+sys.dont_write_bytecode = True
 
 from illustration import CREAM, FOAM, RUST, SEA, spot, tanker
 from lettering import Font
@@ -21,14 +22,14 @@ VERMILION = rgb("a63d25")
 STORIES = (
     ("GAZA / HUMANITARIAN", ("Winter floods", "swamp Gaza camps"),
      ("UN chief calls for aid access", "as storms destroy shelters."), "tent", "d6e5dd"),
-    ("KOREA / DIPLOMACY", ("Kim returns", "from China"),
-     ("North Korea's leader met Xi", "on his first state visit to China."), "train", "e9dfc2"),
+    ("NORTH KOREA / DIPLOMACY", ("Kim Jong Un", "back from China"),
+     ("He met Xi Jinping on his", "first state visit to China."), "train", "e9dfc2"),
     ("ETHIOPIA / POLITICS", ("Abiy set to become", "Ethiopia's president"),
      ("Parliament sets Dec. 8 for", "the constitutional overhaul."), "parliament", "e9dfc2"),
     ("UNITED STATES / ECONOMY", ("U.S. sheds", "6,000 jobs"),
      ("November payrolls fell as", "unemployment dipped to 4.0%."), "jobs", "ecd8ca"),
     ("RUSSIA / UKRAINE WAR", ("Russia summons", "UK, French envoys"),
-     ("Both countries reject an alleged", "transcript about the war as fake."), "document", "e1dfd2"),
+     ("London and Paris say an alleged", "Ukraine war transcript is fake."), "document", "e1dfd2"),
     ("URUGUAY / TRADE", ("Mercosur meets", "amid trade rift"),
      ("Lula and Milei differ on letting", "members strike their own deals."), "summit", "d6e5dd"),
 )
@@ -69,7 +70,7 @@ def render():
         for line, words in enumerate(headline):
             text(serif, words, x - 1, y + 64 + 37 * line, 35, INK, -.65, 383)
         for line, words in enumerate(copy):
-            text(sans, words, x, y + 132 + 25 * line, 21, MUTED, limit=448)
+            text(sans, words, x, y + 132 + 25 * line, 22, INK, limit=448)
         spot(c, icon, x + 396, y + 33, rgb(tint), INK)
 
     c.rect(511, 471, 1, 500, RULE)
